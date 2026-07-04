@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Caracterización Demográfica de Población Femenina</title>
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fcfafb;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Contenedor del Formulario */
+        .contenedor-formulario {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 700px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        /* Encabezado */
+        .encabezado {
+            background-color: #5C2542; /* Violeta Oscuro corporativo */
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .encabezado h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .encabezado p {
+            margin: 5px 0 0 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Cuerpo del formulario */
+        form {
+            padding: 25px;
+        }
+
+        /* Secciones/Grupos de campos */
+        .grupo-campos {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #F3EBEF;
+            padding-bottom: 15px;
+        }
+
+        .grupo-campos:last-child {
+            border-bottom: none;
+        }
+
+        .grupo-campos h3 {
+            color: #7D3C5C; /* Tono lila intermedio */
+            font-size: 1.1rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-left: 4px solid #5C2542;
+            padding-left: 8px;
+        }
+
+        /* Filas de dos columnas para pantallas anchas */
+        .fila {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .columna {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Etiquetas e Inputs */
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: #4a4a4a;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        select,
+        textarea {
+            padding: 10px;
+            border: 1px solid #D0C0C9;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background-color: #fff;
+            color: #333;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #7D3C5C;
+            box-shadow: 0 0 5px rgba(125, 60, 92, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* Botón de envío */
+        .boton-contenedor {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #5C2542;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #441b31;
+        }
+
+        /* Ajustes adicionales para espaciados */
+        .ayuda {
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-formulario">
+        <div class="encabezado">
+            <h2>Ficha de Caracterización Demográfica de Población Femenina</h2>
+            <p>Realizado por: Lilas Empoderadas 2026</p>
+	    <p>Por favor, diligencie los datos correspondientes a la ciudadana.</p>
+        </div>
+
+        <form id="formularioCaracterizacion">
+            
+            <!-- SECCIÓN 1: INFORMACIÓN BÁSICA MODIFICADA -->
+            <div class="grupo-campos">
+                <h3>1. Información Básica</h3>
+                <div class="fila">
+                    <div class="columna" style="flex: 2;">
+                        <label for="nombre">ID / Nombre Completo:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. María Pérez o Documento" required>
+                    </div>
+                    <div class="columna" style="flex: 1;">
+                        <label for="edad">Edad:</label>
+                        <input type="number" id="edad" name="edad" min="0" max="120" placeholder="Ej. 35" required>
+                    </div>
+                </div>
+                <div class="fila">
+                    <div class="columna">
+                        <label for="telefono">Teléfono / Celular:</label>
+                        <input type="text" id="telefono" name="telefono" placeholder="Ej. 3001234567">
+                    </div>
+                    <div class="columna">
+                        <label for="correo">Correo Electrónico:</label>
+                        <input type="email" id="correo" name="correo" placeholder="Ej. correo@ejemplo.com">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: EDUCACIÓN Y OCUPACIÓN -->
+            <div class="grupo-campos">
+                <h3>2. Educación y Ocupación</h3>
+                <div class="fila">
+                    <div class="columna">
+                        <label for="nivelEducativo">Nivel Educativo:</label>
+                        <select id="nivelEducativo" name="nivelEducativo" required>
+                            <option value="" disabled selected>Seleccione una opción...</option>
+                            <option value="Primaria incompleta">Primaria incompleta</option>
+                            <option value="Primaria completa">Primaria completa</option>
+                            <option value="Bachiller incompleto">Bachiller incompleto</option>
+                            <option value="Bachiller completo">Bachiller completo</option>
+                            <option value="Cursando bachiller">Cursando bachiller</option>
+                            <option value="Técnico">Técnico</option>
+                            <option value="Tecnológico">Tecnológico</option>
+                            <option value="Pregrado">Pregrado</option>
+                            <option value="Posgrado">Posgrado</option>
+                        </select>
+                    </div>
+                    <div class="columna">
+                        <label for="ocupacion">Ocupación actual:</label>
+                        <select id="ocupacion" name="ocupacion" required>
+                            <option value="" disabled selected>Seleccione una opción...</option>
+                            <option value="Buscando trabajo">Buscando trabajo</option>
+                            <option value="Empleada">Empleada</option>
+                            <option value="Independiente">Independiente</option>
+                            <option value="Estudiante">Estudiante</option>
+                            <option value="Pensionada">Pensionada</option>
+                            <option value="Jubilada">Jubilada</option>
+                            <option value="Cuidadora principal">Cuidadora principal</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: CONTEXTO SOCIAL (COMPLETADA) -->
+            <div class="grupo-campos">
+                <h3>3. Contexto Social y Vulnerabilidad</h3>
+                
+                <div class="fila">
+                    <div class="columna">
+                        <label for="inmigrante">¿Es Inmigrante?</label>
+                        <select id="inmigrante" name="inmigrante" required>
+                            <option value="" disabled selected>Seleccione...</option>
+                            <option value="Sí">Sí</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div class="columna">
+                        <label for="paisOrigen">País de Origen:</label>
+                        <input type="text" id="paisOrigen" name="paisOrigen" placeholder="Ej. Venezuela (Si no aplica, N/A)">
+                    </div>
+                </div>
+
+                <div class="fila">
+                    <div class="columna">
+                        <label for="victima">¿Es Víctima del Conflicto Armado?</label>
+                        <select id="victima" name="victima" required>
+                            <option value="" disabled selected>Seleccione...</option>
+                            <option value="Sí">Sí</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div class="columna">
+                        <label for="ruv">¿Inscripción en el RUV?</label>
+                        <select id="ruv" name="ruv">
+                            <option value="" disabled selected>Seleccione...</option>
+                            <option value="Sí">Sí</option>
+                            <option value="No">No</option>
+                        </select>
+                        <span class="ayuda">Registro Único de Víctimas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: PARTICIPACIÓN Y EXPECTATIVAS -->
+            <div class="grupo-campos">
+                <h3>4. Participación y Expectativas</h3>
+                
+                <div class="fila">
+                    <div class="columna">
+                        <label for="perteneceOrganizacion">¿Pertenece a alguna organización, red o colectivo de mujeres?</label>
+                        <select id="perteneceOrganizacion" name="perteneceOrganizacion" required>
+                            <option value="" disabled selected>Seleccione...</option>
+                            <option value="Sí">Sí</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div class="columna">
+                        <label for="cualOrganizacion">¿A cuál organización?</label>
+                        <input type="text" id="cualOrganizacion" name="cualOrganizacion" placeholder="Nombre del colectivo (Si no aplica, N/A)">
+                    </div>
+                </div>
+
+                <div class="fila">
+                    <div class="columna">
+                        <label for="necesidades">Necesidades / Intereses Identificados:</label>
+                        <textarea id="necesidades" name="necesidades" rows="3" placeholder="Describa brevemente las necesidades, intereses o apoyos que requiere la ciudadana..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTÓN DE ENVÍO -->
+            <div class="boton-contenedor">
+                <button type="submit">Guardar Registro</button>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>
